@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import time
 
-from .cache import Cache
+from .cache import CACHE_VERSION, Cache
 from .config import Config, load_config
 from .errors import AliExpressError, Blocked, UsageError
 from .parse.search_html import parse_search
@@ -16,7 +16,7 @@ ALLOWED_SORTS = ("price_asc", "price_desc", "orders")
 
 
 def _cache_key(**parts) -> str:
-    return "search:" + json.dumps(parts, sort_keys=True)
+    return "search:" + json.dumps({"v": CACHE_VERSION, **parts}, sort_keys=True)
 
 
 def search(
@@ -67,7 +67,8 @@ def search(
                 query, page=current, sort=sort, min_price=min_price, max_price=max_price
             )
             page_items, page_info = parse_search(_fetch(url, config, browser))
-            cache.set(key, [page_items, page_info])
+            if use_cache:
+                cache.set(key, [page_items, page_info])
             network_fetches += 1
 
         if total is None:
@@ -94,7 +95,9 @@ def search(
         "page_size": page_size,
         "total": total,
         "cached": fully_cached,
-        "age_seconds": oldest_age if fully_cached else 0,
+        # Age of the oldest page that came from cache, even when other pages
+        # were fetched fresh: partial staleness is still staleness.
+        "age_seconds": oldest_age,
         "items": items,
     }
 

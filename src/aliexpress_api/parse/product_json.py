@@ -47,6 +47,14 @@ def _local_price(value: Any) -> float | None:
     return float(match.group(1).replace(",", "")) if match else None
 
 
+def _first_number(*candidates: float | None) -> float | None:
+    """First candidate that is not None, so a genuine 0.0 survives."""
+    for candidate in candidates:
+        if candidate is not None:
+            return candidate
+    return None
+
+
 def _skus(result: dict) -> tuple[list[dict], str | None]:
     sku_module = result.get("SKU") or {}
     price_map = (result.get("PRICE") or {}).get("skuIdStrPriceInfoMap") or {}
@@ -87,7 +95,10 @@ def _skus(result: dict) -> tuple[list[dict], str | None]:
             {
                 "id": str(sku_id),
                 "name": label_for(path.get("skuAttr") or path.get("path") or ""),
-                "price": _local_price(entry.get("salePriceLocal")) or _local_price(entry.get("salePriceString")),
+                "price": _first_number(
+                    _local_price(entry.get("salePriceLocal")),
+                    _local_price(entry.get("salePriceString")),
+                ),
                 "original_price": _as_float(original.get("value")),
                 "currency": original.get("currency"),
                 "stock": _as_int(path.get("skuStock")),
@@ -116,6 +127,7 @@ def _shipping(result: dict) -> list[dict]:
                 "ship_from": data.get("shipFrom"),
                 "ship_to": data.get("shipToCode"),
                 "cost": _as_float(data.get("displayAmount")),
+                "currency": data.get("displayCurrency") or data.get("currency"),
                 "eta_min": data.get("displayEtaMinDate"),
                 "eta_max": data.get("displayEtaMaxDate"),
                 "days_min": _as_int(data.get("deliveryDayMin")),
@@ -176,7 +188,10 @@ def parse_product(payload: dict) -> dict:
         "url": f"https://www.aliexpress.com/item/{product_id}.html" if product_id else None,
         "images": (result.get("HEADER_IMAGE_PC") or {}).get("imagePathList") or [],
         "price": {
-            "sale": _local_price(target.get("salePriceLocal")) or _local_price(target.get("salePriceString")),
+            "sale": _first_number(
+                _local_price(target.get("salePriceLocal")),
+                _local_price(target.get("salePriceString")),
+            ),
             "original": _as_float(target_original.get("value")),
             "currency": currency,
             "min": min(sku_prices) if sku_prices else None,

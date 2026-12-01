@@ -25,7 +25,7 @@ def search_url(
     min_price: float | None = None,
     max_price: float | None = None,
 ) -> str:
-    slug = urllib.parse.quote(query.strip().replace(" ", "-"), safe="")
+    slug = urllib.parse.quote(query.strip().lower().replace(" ", "-"), safe="")
     params: list[tuple[str, str]] = [("page", str(page))]
     if sort:
         try:

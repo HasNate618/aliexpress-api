@@ -53,7 +53,26 @@ def _config(args):
     )
 
 
+def _validate_search_args(args) -> None:
+    if args.page < 1:
+        raise UsageError("--page must be 1 or greater", hint="Pages start at 1.")
+    if args.limit is not None and args.limit < 1:
+        raise UsageError("--limit must be 1 or greater", hint="Omit it for a single page of results.")
+    if args.with_detail < 0:
+        raise UsageError("--with-detail must be 0 or greater", hint="It is a count of results to enrich.")
+    for flag, value in (("--min-price", args.min_price), ("--max-price", args.max_price)):
+        if value is not None and value < 0:
+            raise UsageError(f"{flag} must not be negative")
+    if (
+        args.min_price is not None
+        and args.max_price is not None
+        and args.min_price > args.max_price
+    ):
+        raise UsageError("--min-price is greater than --max-price")
+
+
 def _run_search(args, config) -> dict:
+    _validate_search_args(args)
     document = search(
         args.query,
         page=args.page,
@@ -69,7 +88,12 @@ def _run_search(args, config) -> dict:
         targets = document["items"][: args.with_detail]
         with BrowserSession(config) as session:
             for item in targets:
-                item["detail"] = product(item["id"], config=config, browser=session)
+                # One dead product must not throw away a page of good results.
+                try:
+                    item["detail"] = product(item["id"], config=config, browser=session)
+                except AliExpressError as error:
+                    item["detail"] = None
+                    item["detail_error"] = error.to_dict()["error"]
     return document
 
 

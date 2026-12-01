@@ -126,15 +126,19 @@ ae product "<id|url>" [--no-cache] --json
 
 Search is one HTTP request per page; `--limit` beyond 60 pages through the
 needed number of pages and stops. `--with-detail N` enriches the first N
-results with detail records, reusing one browser for the whole run. `--sort
+results with detail records, reusing one browser for the whole run; a single
+unreadable product yields `"detail": null` plus `detail_error` rather than
+discarding the whole search document. Shipping cost currency comes from the
+response's `displayCurrency`, the one the amount is actually shown in. `--sort
 orders` maps to `SortType=total_tranpro_desc`.
 
 Config resolution, lowest to highest precedence: built-in defaults
 (`CA`, `CAD`, `en_US`), `~/.config/aliexpress-api/config.json`, environment,
 CLI flags. Cache under `~/.cache/aliexpress-api/`: search 15 minutes by
 (query, page, sort, price bounds, region, currency), product 6 hours by
-(product id, region, currency). A cache hit reports `"cached": true` and
-`"age_seconds"`.
+(product id, region, currency). `--no-cache` neither reads nor writes. `cached`
+is true only when every page came from cache; `age_seconds` is the age of the
+oldest cached page even when other pages were fetched fresh.
 
 Output shapes:
 
@@ -150,10 +154,11 @@ Output shapes:
 ```json
 {"id":"...","title":"...","url":"...","images":["..."],
  "price":{"sale":13.85,"original":21.21,"currency":"CAD","min":13.85,"max":15.14},
- "skus":[{"id":"...","name":"16A","price":15.14,"stock":9985,"salable":true}],
+ "skus":[{"id":"...","name":"16A","price":15.14,"original_price":22.5,
+          "currency":"CAD","stock":9985,"salable":true}],
  "stock_total":49917,
- "shipping":[{"method":"CAINIAO_FULFILLMENT_STD","ship_from":"China","cost":2.91,
-              "currency":"CAD","eta_min":"Dec. 09","eta_max":"Dec. 15",
+ "shipping":[{"method":"CAINIAO_FULFILLMENT_STD","ship_from":"China","ship_to":"CA",
+              "cost":2.91,"currency":"CAD","eta_min":"Dec. 09","eta_max":"Dec. 15",
               "days_min":9,"days_max":15}],
  "store":{"name":"TOMZN Official Store","id":300086,"seller_id":200422816,
           "country":"China","positive_rate":98.9,"sold_180d":"100,000+","rating":4.9},

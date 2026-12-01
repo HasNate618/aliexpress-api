@@ -176,3 +176,48 @@ def test_empty_query_is_a_usage_error(tmp_path):
 
     with pytest.raises(UsageError):
         search_module.search("   ", config=_config(tmp_path))
+
+
+def test_no_cache_does_not_write(tmp_path, monkeypatch):
+    from aliexpress_api.cache import Cache
+
+    config = _config(tmp_path)
+    cache = Cache(config)
+    written = []
+    monkeypatch.setattr(search_module, "Cache", lambda config: cache)
+    monkeypatch.setattr(cache, "set", lambda key, value: written.append(key))
+    monkeypatch.setattr(search_module, "parse_search", lambda html: (_two_items(), {"page": 1, "page_size": 60, "total": 2}))
+    monkeypatch.setattr(search_module.http_search, "fetch_search_page", lambda url, config: "html")
+
+    search_module.search("x", config=config, use_cache=False)
+    assert written == []
+
+
+def test_partial_cache_reports_the_age_of_the_cached_page(tmp_path, monkeypatch):
+    from aliexpress_api.cache import Cache
+
+    config = _config(tmp_path)
+    cache = Cache(config)
+    calls = []
+
+    def fake_get(key, ttl_s):
+        # First page cached 120s ago, second page never seen.
+        if "1" in key.rsplit('"page": ', 1)[-1][:2] and not calls:
+            calls.append(key)
+            return ([_item("cached-1")], {"page": 1, "page_size": 2, "total": 10}), 120
+        return None
+
+    monkeypatch.setattr(search_module, "Cache", lambda config: cache)
+    monkeypatch.setattr(cache, "get", fake_get)
+    monkeypatch.setattr(cache, "set", lambda key, value: None)
+    monkeypatch.setattr(
+        search_module,
+        "parse_search",
+        lambda html: ([_item("fresh-2")], {"page": 2, "page_size": 2, "total": 10}),
+    )
+    monkeypatch.setattr(search_module.http_search, "fetch_search_page", lambda url, config: "html")
+
+    document = search_module.search("x", limit=3, config=config)
+    assert [item["id"] for item in document["items"]] == ["cached-1", "fresh-2"]
+    assert document["cached"] is False
+    assert document["age_seconds"] == 120

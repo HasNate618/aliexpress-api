@@ -72,3 +72,19 @@ def test_long_local_price_keeps_cents(pdp_payload):
     record = parse_product(pdp_payload)
     rounded = [sku["price"] for sku in record["skus"]]
     assert all(round(price, 2) == price for price in rounded)
+
+
+def test_shipping_carries_the_displayed_currency(pdp_payload):
+    shipping = parse_product(pdp_payload)["shipping"][0]
+    assert shipping["currency"] == "CAD"
+    assert shipping["cost"] == 2.91
+
+
+def test_zero_price_is_zero_not_null(pdp_payload):
+    payload = copy.deepcopy(pdp_payload)
+    prices = payload["data"]["result"]["PRICE"]["skuIdStrPriceInfoMap"]
+    first = next(iter(prices.values()))
+    first["salePriceLocal"] = "C$0.00|0|0"
+    first["salePriceString"] = "C$0.00"
+    record = parse_product(payload)
+    assert 0.0 in [sku["price"] for sku in record["skus"]]

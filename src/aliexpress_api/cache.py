@@ -10,6 +10,9 @@ from typing import Any
 
 from .config import Config
 
+# Bump when the cached document shape changes, so old entries stop being served.
+CACHE_VERSION = 2
+
 
 class Cache:
     def __init__(self, config: Config):
@@ -27,12 +30,12 @@ class Cache:
         except (OSError, ValueError):
             return None
         stored_at = raw.get("stored_at")
-        if not isinstance(stored_at, (int, float)):
+        if not isinstance(stored_at, (int, float)) or "value" not in raw:
             return None
         age = int(time.time() - stored_at)
         if age < 0 or age > ttl_s:
             return None
-        return raw.get("value"), age
+        return raw["value"], age
 
     def set(self, key: str, value: Any) -> None:
         try:

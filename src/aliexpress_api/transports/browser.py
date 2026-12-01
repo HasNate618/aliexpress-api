@@ -65,6 +65,13 @@ def no_payload_error(page_html: str, product_id: str) -> Exception:
     )
 
 
+def _close_quietly(page) -> None:
+    try:
+        page and page.close()
+    except Exception:
+        pass
+
+
 class BrowserSession:
     """One headless browser reused for a whole run."""
 
@@ -84,11 +91,11 @@ class BrowserSession:
     def start(self) -> None:
         if self._context is not None:
             return
-        preload_libstdcxx()
-        from patchright.sync_api import sync_playwright
-
-        self._playwright = sync_playwright().start()
         try:
+            preload_libstdcxx()
+            from patchright.sync_api import sync_playwright
+
+            self._playwright = sync_playwright().start()
             self._browser = self._playwright.chromium.launch(
                 headless=True,
                 executable_path=find_chromium(self.config),
@@ -127,14 +134,15 @@ class BrowserSession:
 
     def fetch_search_page(self, url: str) -> str:
         """Load a search URL in the browser and return the rendered HTML."""
-        page = self._context.new_page()
+        page = None
         try:
+            page = self._context.new_page()
             page.goto(url, wait_until="domcontentloaded", timeout=self.config.browser_timeout_s * 1000)
             html = page.content()
         except Exception as exc:
             raise NetworkFailure(f"browser could not load the search page: {exc}") from exc
         finally:
-            page.close()
+            _close_quietly(page)
         if is_punish_page(html):
             raise Blocked(
                 "AliExpress served an anti-bot page to the browser too",
@@ -144,7 +152,10 @@ class BrowserSession:
 
     def fetch_product_json(self, product_id: str) -> dict:
         """Load an item page and return the payload its own JS requested."""
-        page = self._context.new_page()
+        try:
+            page = self._context.new_page()
+        except Exception as exc:
+            raise NetworkFailure(f"browser is not available: {exc}") from exc
         payloads: list[str] = []
 
         def on_response(response):
@@ -173,7 +184,7 @@ class BrowserSession:
         except Exception as exc:
             raise NetworkFailure(f"browser could not load the product page: {exc}") from exc
         finally:
-            page.close()
+            _close_quietly(page)
 
         if not payloads:
             raise no_payload_error(page_html, product_id)

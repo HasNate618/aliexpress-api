@@ -6,7 +6,7 @@ import json
 import re
 import urllib.parse
 
-from .cache import Cache
+from .cache import CACHE_VERSION, Cache
 from .config import Config, load_config
 from .errors import NotFound, UsageError
 from .parse.product_json import parse_product
@@ -49,7 +49,13 @@ def product(
     product_id = product_id_from(value)
     cache = Cache(config)
     key = "product:" + json.dumps(
-        {"id": product_id, "country": config.country, "currency": config.currency, "language": config.language},
+        {
+            "v": CACHE_VERSION,
+            "id": product_id,
+            "country": config.country,
+            "currency": config.currency,
+            "language": config.language,
+        },
         sort_keys=True,
     )
 
@@ -68,7 +74,8 @@ def product(
         record["url"] = f"https://www.aliexpress.com/item/{product_id}.html"
     record["cached"] = False
     record["age_seconds"] = 0
-    cache.set(key, {k: v for k, v in record.items() if k not in ("cached", "age_seconds")})
+    if use_cache:
+        cache.set(key, {k: v for k, v in record.items() if k not in ("cached", "age_seconds")})
     return record
 
 

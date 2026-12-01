@@ -28,9 +28,12 @@ ae product 1005001398867186 --json
 ae product https://www.aliexpress.com/item/1005001398867186.html --json
 ```
 
-`--limit` beyond 60 pages through results. `--sort` is `price_asc`,
+`--limit` beyond 60 pages through results and counts unique products (AliExpress
+repeats some between pages; duplicates are collapsed). `--sort` is `price_asc`,
 `price_desc` or `orders`. `--with-detail N` attaches the full product record to
 the first N results and costs about two seconds each, so it is off by default.
+If one product cannot be read, that item gets `"detail": null` plus a
+`detail_error` object and the rest of the page still comes back.
 
 ### Search output
 
@@ -55,7 +58,7 @@ the first N results and costs about two seconds each, so it is off by default.
           "original_price":22.5,"currency":"CAD","stock":9985,"salable":true}],
  "stock_total":49917,
  "shipping":[{"method":"CAINIAO_FULFILLMENT_STD","ship_from":"China","ship_to":"CA",
-              "cost":2.91,"eta_min":"Dec. 09","eta_max":"Dec. 15",
+              "cost":2.91,"currency":"CAD","eta_min":"Dec. 09","eta_max":"Dec. 15",
               "days_min":9,"days_max":15}],
  "store":{"name":"TOMZN Official Store","id":300086,"seller_id":200422816,
           "country":"China","positive_rate":98.9,"sold_180d":"100,000+","rating":4.9},
@@ -63,9 +66,13 @@ the first N results and costs about two seconds each, so it is off by default.
  "specs":{"Brand Name":"TOMZN"},"cached":false,"age_seconds":0}
 ```
 
-Money is a number with an explicit `currency`; counts are numbers; `sold` keeps
-AliExpress's own string so nothing is invented. Absent data is `null`, never
-zero-filled.
+Money is a number with an explicit `currency` on every price and shipping cost;
+counts are numbers; `sold` keeps AliExpress's own string so nothing is invented.
+Absent data is `null`, never zero-filled, and a real `0.0` price stays `0.0`.
+
+Paging and staleness: `cached` is true only when *every* page in the document
+came from the cache. `age_seconds` is the age of the oldest cached page even
+when other pages were fetched fresh, so a partially stale document still says so.
 
 ## Errors and exit codes
 
@@ -94,8 +101,9 @@ defaults → `~/.config/aliexpress-api/config.json` → env (`AE_COUNTRY`,
 ```
 
 Response cache lives in `~/.cache/aliexpress-api` (15 minutes for searches, 6
-hours for products). `--no-cache` bypasses it. Cached documents say
-`"cached": true` and carry `age_seconds`, so a caller can judge staleness.
+hours for products). `--no-cache` neither reads nor writes it. Numeric flags are
+validated: `--page`, `--limit` and prices must be positive, `--with-detail` must
+be zero or more, and `--min-price` may not exceed `--max-price`.
 
 ## How it works, and why
 
