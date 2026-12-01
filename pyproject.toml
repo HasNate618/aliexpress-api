@@ -1,0 +1,27 @@
+[project]
+name = "aliexpress-api"
+version = "0.1.0"
+description = "JSON-first AliExpress search and product CLI for AI agents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "curl_cffi>=0.13",
+    "patchright>=1.50",
+]
+
+[project.scripts]
+ae = "aliexpress_api.cli:entry"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aliexpress_api"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
