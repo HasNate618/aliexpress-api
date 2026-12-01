@@ -41,7 +41,7 @@
 **Interfaces:**
 - Produces: `Config(country, currency, language, cache_dir: Path, search_ttl_s, product_ttl_s, timeout_s, browser_timeout_s, chromium_path: str|None)`, `load_config(**overrides) -> Config`; `class AliExpressError(Exception)` with `kind: str`, `exit_code: int`, `to_dict() -> dict`; `main(argv: list[str] | None = None) -> int`.
 
-- [ ] **Step 1: Write failing tests**
+- [x] **Step 1: Write failing tests**
 
 ```python
 # tests/test_config.py
@@ -69,13 +69,13 @@ def test_version_flag(capsys):
     assert main(["--version"]) == 0
 ```
 
-- [ ] **Step 2: Run to confirm failure.** `uv run pytest tests/test_config.py tests/test_cli.py -v` → FAIL, `ModuleNotFoundError`.
+- [x] **Step 2: Run to confirm failure.** `uv run pytest tests/test_config.py tests/test_cli.py -v` → FAIL, `ModuleNotFoundError`.
 
-- [ ] **Step 3: Implement.** `pyproject.toml` with `[project.scripts] ae = "aliexpress_api.cli:entry"`, hatchling build, deps pinned to `curl_cffi>=0.17` and `patchright`. `config.py`: layering defaults ← JSON file ← env (`AE_COUNTRY`, `AE_CURRENCY`, `AE_LANGUAGE`) ← kwargs; cache dir `$XDG_CACHE_HOME/aliexpress-api` else `~/.cache/aliexpress-api`. `errors.py`: subclasses `Blocked, NotFound, ParseFailure, NetworkFailure, UsageError` setting `kind` and `exit_code`. `cli.py`: argparse with subcommands `search`, `product`, `--version`, `--json` default on; catches `AliExpressError`, prints `json.dumps(err.to_dict())`, returns `exit_code`.
+- [x] **Step 3: Implement.** `pyproject.toml` with `[project.scripts] ae = "aliexpress_api.cli:entry"`, hatchling build, deps pinned to `curl_cffi>=0.17` and `patchright`. `config.py`: layering defaults ← JSON file ← env (`AE_COUNTRY`, `AE_CURRENCY`, `AE_LANGUAGE`) ← kwargs; cache dir `$XDG_CACHE_HOME/aliexpress-api` else `~/.cache/aliexpress-api`. `errors.py`: subclasses `Blocked, NotFound, ParseFailure, NetworkFailure, UsageError` setting `kind` and `exit_code`. `cli.py`: argparse with subcommands `search`, `product`, `--version`, `--json` default on; catches `AliExpressError`, prints `json.dumps(err.to_dict())`, returns `exit_code`.
 
-- [ ] **Step 4: Verify.** `uv run pytest -q` passes; `uv run ae --version` prints a version.
+- [x] **Step 4: Verify.** `uv run pytest -q` passes; `uv run ae --version` prints a version.
 
-- [ ] **Step 5: Commit.** `git add -A && git commit -m "feat: package scaffold, config layering, error kinds, CLI spine"`
+- [x] **Step 5: Commit.** `git add -A && git commit -m "feat: package scaffold, config layering, error kinds, CLI spine"`
 
 ---
 
@@ -88,7 +88,7 @@ def test_version_flag(capsys):
 **Interfaces:**
 - Produces: `extract_init_data(html: str) -> dict` (raises `ParseFailure` when the marker is missing); `parse_search(html: str) -> tuple[list[dict], dict]` returning `(items, page_info)` where each item matches the search-item JSON in the spec and `page_info = {"page": int, "page_size": int, "total": int}`.
 
-- [ ] **Step 1: Write failing tests**
+- [x] **Step 1: Write failing tests**
 
 ```python
 def test_extracts_sixty_cards_and_total(fixture_html):
@@ -114,13 +114,13 @@ def test_punish_page_raises_blocked():
         parse_search('<script>location.href="/_____tmd_____/punish?x5secdata=1"</script>')
 ```
 
-- [ ] **Step 2: Run to confirm failure.** `uv run pytest tests/test_parse_search.py -v` → FAIL.
+- [x] **Step 2: Run to confirm failure.** `uv run pytest tests/test_parse_search.py -v` → FAIL.
 
-- [ ] **Step 3: Implement `search_html.py`.** Marker regex `window\._dida_config_\._init_data_\s*=\s*\{\s*data:\s*`, then `json.JSONDecoder().raw_decode` from the match end. Items at `obj["data"]["root"]["fields"]["mods"]["itemList"]["content"]`; info from the same `fields["pageInfo"]` (`totalResults`, `page`, `pageSize`). Per card: skip when `"prices"` absent or `productId` missing; `sold_count` from `trace.utLogMap.real_trade_count` as `int(x)` when the string is all digits else `None`; `sponsored = item.get("productType") != "natural"`; `rating` from `evaluation.starRating` else `None`; prefix `https:` to scheme-relative image URLs.
+- [x] **Step 3: Implement `search_html.py`.** Marker regex `window\._dida_config_\._init_data_\s*=\s*\{\s*data:\s*`, then `json.JSONDecoder().raw_decode` from the match end. Items at `obj["data"]["root"]["fields"]["mods"]["itemList"]["content"]`; info from the same `fields["pageInfo"]` (`totalResults`, `page`, `pageSize`). Per card: skip when `"prices"` absent or `productId` missing; `sold_count` from `trace.utLogMap.real_trade_count` as `int(x)` when the string is all digits else `None`; `sponsored = item.get("productType") != "natural"`; `rating` from `evaluation.starRating` else `None`; prefix `https:` to scheme-relative image URLs.
 
-- [ ] **Step 4: Verify.** `uv run pytest tests/test_parse_search.py -q` passes; add a `--update-fixture` note to the README rather than a test that hits the network.
+- [x] **Step 4: Verify.** `uv run pytest tests/test_parse_search.py -q` passes; add a `--update-fixture` note to the README rather than a test that hits the network.
 
-- [ ] **Step 5: Commit.** `git add -A && git commit -m "feat: parse AliExpress search SSR payload"`
+- [x] **Step 5: Commit.** `git add -A && git commit -m "feat: parse AliExpress search SSR payload"`
 
 ---
 
@@ -133,15 +133,15 @@ def test_punish_page_raises_blocked():
 **Interfaces:**
 - Produces: `fetch_search_page(query, *, page, sort, min_price, max_price, config) -> str`; `search(query, *, page=1, limit=None, sort=None, min_price=None, max_price=None, config, use_cache=True) -> dict` returning the search document from the spec minus `items` enrichment; `Cache(config)` with `.get(key: str, ttl_s: int) -> tuple[Any, float] | None` and `.set(key: str, value: Any) -> None`.
 
-- [ ] **Step 1: Write failing tests** — cache: `test_cache_roundtrip_within_ttl`, `test_cache_miss_after_ttl` (monkeypatch `time.time`); search: `test_sort_orders_maps_to_total_tranpro_desc` (assert the URL the fake session received), `test_limit_pages_and_truncates` (fake two pages of 60, `limit=70` → 70 items, two fetches), `test_punish_falls_back_once_to_browser` (fake HTTP returns punish, fake browser returns the fixture → items returned, `"cached": False`), `test_blocked_when_both_transports_punish` (raises `Blocked`).
+- [x] **Step 1: Write failing tests** — cache: `test_cache_roundtrip_within_ttl`, `test_cache_miss_after_ttl` (monkeypatch `time.time`); search: `test_sort_orders_maps_to_total_tranpro_desc` (assert the URL the fake session received), `test_limit_pages_and_truncates` (fake two pages of 60, `limit=70` → 70 items, two fetches), `test_punish_falls_back_once_to_browser` (fake HTTP returns punish, fake browser returns the fixture → items returned, `"cached": False`), `test_blocked_when_both_transports_punish` (raises `Blocked`).
 
-- [ ] **Step 2: Run to confirm failure.** `uv run pytest tests/test_search.py -q` → FAIL.
+- [x] **Step 2: Run to confirm failure.** `uv run pytest tests/test_search.py -q` → FAIL.
 
-- [ ] **Step 3: Implement.** `http_search.py`: `curl_cffi.requests.Session(impersonate="chrome")`, set `aep_usuc_f` from config, `accept-language` from language, params `{page, SortType, minPrice, maxPrice}` with `SortType` omitted when `sort is None`; query slug via `urllib.parse.quote(query.replace(" ", "-"))`. `search.py`: cache key from a sorted tuple serialised to JSON; loop pages with `time.sleep(0.4)` between them; on `Blocked` from HTTP, one attempt through `transports.browser.fetch_search_page`; wrap `curl_cffi` exceptions as `NetworkFailure`.
+- [x] **Step 3: Implement.** `http_search.py`: `curl_cffi.requests.Session(impersonate="chrome")`, set `aep_usuc_f` from config, `accept-language` from language, params `{page, SortType, minPrice, maxPrice}` with `SortType` omitted when `sort is None`; query slug via `urllib.parse.quote(query.replace(" ", "-"))`. `search.py`: cache key from a sorted tuple serialised to JSON; loop pages with `time.sleep(0.4)` between them; on `Blocked` from HTTP, one attempt through `transports.browser.fetch_search_page`; wrap `curl_cffi` exceptions as `NetworkFailure`.
 
-- [ ] **Step 4: Verify live.** `uv run ae search "usb-c hub" --limit 5 --json | head -c 600`; then `uv run ae search "usb-c hub" --limit 70 --sort price_asc --json | jq '.items|length'` → `70`.
+- [x] **Step 4: Verify live.** `uv run ae search "usb-c hub" --limit 5 --json | head -c 600`; then `uv run ae search "usb-c hub" --limit 70 --sort price_asc --json | jq '.items|length'` → `70`.
 
-- [ ] **Step 5: Commit.** `git add -A && git commit -m "feat: search transport with cache and browser fallback"`
+- [x] **Step 5: Commit.** `git add -A && git commit -m "feat: search transport with cache and browser fallback"`
 
 ---
 
@@ -154,7 +154,7 @@ def test_punish_page_raises_blocked():
 **Interfaces:**
 - Produces: `nixshim.preload_libstdcxx() -> None`; `class BrowserSession` (context manager) with `.fetch_search_page(url) -> str` and `.fetch_product_json(product_id, config) -> dict`; `parse_product(payload: dict) -> dict` returning the product document from the spec; `product(product_id_or_url, *, config, use_cache=True) -> dict`; `product_id_from(value: str) -> str`.
 
-- [ ] **Step 1: Write failing tests**
+- [x] **Step 1: Write failing tests**
 
 ```python
 def test_url_and_bare_id_both_parse():
@@ -180,13 +180,13 @@ def test_currency_comes_from_the_response(pdp_payload):
     assert parse_product(payload)["price"]["currency"] == "USD"
 ```
 
-- [ ] **Step 2: Run to confirm failure.** `uv run pytest tests/test_parse_product.py -v` → FAIL.
+- [x] **Step 2: Run to confirm failure.** `uv run pytest tests/test_parse_product.py -v` → FAIL.
 
-- [ ] **Step 3: Implement.** `nixshim.preload_libstdcxx()`: `import greenlet` in a try/except; on `ImportError`, glob `/nix/store/*-gcc-*-lib/lib/libstdc++.so.6`, `ctypes.CDLL(path, mode=ctypes.RTLD_GLOBAL)`, retry. Must be called before `from patchright.sync_api import sync_playwright`, so `browser.py` does the import inside the class's lazy start. `BrowserSession.__enter__` launches `chromium.launch(headless=True, executable_path=config.chromium_path or first-hit-of(env ae, `$AE_CHROMIUM`, `/etc/profiles/per-user/nate/bin/chromium`, `shutil.which("chromium")`), args=["--no-sandbox"])` with a `new_context(locale=..., extra_http_headers={"accept-language": ...})` and the `aep_usuc_f` cookie. `fetch_product_json` attaches a `response` listener filtering `"pdp.pc.query" in url`, navigates with `wait_until="domcontentloaded"` and a `browser_timeout_s` budget, waits until a payload longer than 1 kB arrives, strips the JSONP wrapper (`body[body.index("(")+1:body.rindex(")")]`), and raises `NotFound` when only the 151-byte token response ever arrives. `fetch_search_page` navigates and returns `page.content()`.
+- [x] **Step 3: Implement.** `nixshim.preload_libstdcxx()`: `import greenlet` in a try/except; on `ImportError`, glob `/nix/store/*-gcc-*-lib/lib/libstdc++.so.6`, `ctypes.CDLL(path, mode=ctypes.RTLD_GLOBAL)`, retry. Must be called before `from patchright.sync_api import sync_playwright`, so `browser.py` does the import inside the class's lazy start. `BrowserSession.__enter__` launches `chromium.launch(headless=True, executable_path=config.chromium_path or first-hit-of(env ae, `$AE_CHROMIUM`, `/etc/profiles/per-user/nate/bin/chromium`, `shutil.which("chromium")`), args=["--no-sandbox"])` with a `new_context(locale=..., extra_http_headers={"accept-language": ...})` and the `aep_usuc_f` cookie. `fetch_product_json` attaches a `response` listener filtering `"pdp.pc.query" in url`, navigates with `wait_until="domcontentloaded"` and a `browser_timeout_s` budget, waits until a payload longer than 1 kB arrives, strips the JSONP wrapper (`body[body.index("(")+1:body.rindex(")")]`), and raises `NotFound` when only the 151-byte token response ever arrives. `fetch_search_page` navigates and returns `page.content()`.
 
-- [ ] **Step 4: Verify live.** `uv run ae product 1005001398867186 --json | jq '{title,price,skus:(.skus|length),ship:.shipping[0]}'` returns CAD prices, ≥5 SKUs, and a CA shipping option.
+- [x] **Step 4: Verify live.** `uv run ae product 1005001398867186 --json | jq '{title,price,skus:(.skus|length),ship:.shipping[0]}'` returns CAD prices, ≥5 SKUs, and a CA shipping option.
 
-- [ ] **Step 5: Commit.** `git add -A && git commit -m "feat: product detail via headless browser transport"`
+- [x] **Step 5: Commit.** `git add -A && git commit -m "feat: product detail via headless browser transport"`
 
 ---
 
@@ -200,15 +200,15 @@ def test_currency_comes_from_the_response(pdp_payload):
 **Interfaces:**
 - Consumes: `search()`, `product()`, `BrowserSession`.
 
-- [ ] **Step 1: Write failing test.** `test_with_detail_enriches_first_n` — monkeypatch `search_module.search` and `product_module.product`; assert `main(["search","x","--with-detail","2","--json"])` returns items where the first two carry a `"detail"` key and the third does not.
+- [x] **Step 1: Write failing test.** `test_with_detail_enriches_first_n` — monkeypatch `search_module.search` and `product_module.product`; assert `main(["search","x","--with-detail","2","--json"])` returns items where the first two carry a `"detail"` key and the third does not.
 
-- [ ] **Step 2: Run to confirm failure.** `uv run pytest tests/test_cli.py -v` → FAIL.
+- [x] **Step 2: Run to confirm failure.** `uv run pytest tests/test_cli.py -v` → FAIL.
 
-- [ ] **Step 3: Implement.** `--with-detail N` opens one `BrowserSession` for the run, calls `product()` per id into item["detail"], closes it. README documents: install (`uv tool install --editable .`), the two commands with real sample output, the exit-code table, the config file, how the two transports work and why, and a "when it breaks" section naming the field paths from the spec as the place to update.
+- [x] **Step 3: Implement.** `--with-detail N` opens one `BrowserSession` for the run, calls `product()` per id into item["detail"], closes it. README documents: install (`uv tool install --editable .`), the two commands with real sample output, the exit-code table, the config file, how the two transports work and why, and a "when it breaks" section naming the field paths from the spec as the place to update.
 
-- [ ] **Step 4: Verify.** `uv run ae search "usb-c hub" --limit 3 --with-detail 2 --json | jq '[.items[]|{id,has_detail:(.detail!=null)}]'`; full `uv run pytest -q` green.
+- [x] **Step 4: Verify.** `uv run ae search "usb-c hub" --limit 3 --with-detail 2 --json | jq '[.items[]|{id,has_detail:(.detail!=null)}]'`; full `uv run pytest -q` green.
 
-- [ ] **Step 5: Commit.** `git add -A && git commit -m "feat: --with-detail enrichment and agent-facing README"`
+- [x] **Step 5: Commit.** `git add -A && git commit -m "feat: --with-detail enrichment and agent-facing README"`
 
 ---
 
@@ -217,3 +217,21 @@ def test_currency_comes_from_the_response(pdp_payload):
 - Spec coverage: every goal maps to Tasks 1–5; non-goals absent from the plan by construction; politeness constraints in Global Constraints and Task 3.
 - Each Review Focus line has an owning test: price-free card → Task 2; punish → Task 2 and 3; missing product → Task 4; currency drift → Task 4; missing fields → Task 4.
 - Types: `Config` fields used by Tasks 3–4 are the ones defined in Task 1; `BrowserSession` methods named in Task 3 match Task 4's definition.
+
+---
+
+## Execution notes (2026-12-01, native)
+
+Implemented in this session on Python 3.14 / NixOS with system Chromium 151.
+
+- Search over plain HTTP needed no browser fallback in any live run; the fallback
+  path is covered by tests only, so it is unproven against a real punish page.
+- `patchright` + system Chromium launches only after preloading a store
+  `libstdc++.so.6` (the `nixshim` module), which the plan anticipated.
+- Live timings: `search --limit 3` 1.3 s; `product <id>` 1.8 s including browser
+  start; `search --limit 3 --with-detail 2` 4.2 s.
+- Added beyond the plan: duplicate product ids are collapsed across pages
+  (AliExpress repeats items between pages), and an empty query is a `usage`
+  error rather than a `parse` error.
+- Fixtures are trimmed real responses (search page: 3 cards, one deliberately
+  stripped of its price block; product: only the modules the parser reads).
