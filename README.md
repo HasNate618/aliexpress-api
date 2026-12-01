@@ -7,6 +7,13 @@ your currency, variants, stock, shipping to your country, seller reputation.
 Built for a Canadian buyer, run by a machine. Output is JSON on stdout, errors
 are JSON on stdout with a distinct exit code, and nothing prompts.
 
+The problem worth solving was not the scraping: it is that an agent judging
+"best" needs prices, variants, stock, shipping to a specific country and seller
+reputation, and needs to know when a number is stale or missing rather than
+being handed a plausible zero. AliExpress's detail endpoint is the part that
+made it interesting — it refuses correctly signed plain HTTP and only answers a
+real browser.
+
 ## Install
 
 With uv:
