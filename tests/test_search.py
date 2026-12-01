@@ -169,3 +169,10 @@ def _item(identifier: str) -> dict:
 
 def _two_items():
     return [_item("1"), _item("2")]
+
+
+def test_empty_query_is_a_usage_error(tmp_path):
+    from aliexpress_api.errors import UsageError
+
+    with pytest.raises(UsageError):
+        search_module.search("   ", config=_config(tmp_path))

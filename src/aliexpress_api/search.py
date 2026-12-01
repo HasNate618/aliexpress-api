@@ -7,7 +7,7 @@ import time
 
 from .cache import Cache
 from .config import Config, load_config
-from .errors import AliExpressError, Blocked
+from .errors import AliExpressError, Blocked, UsageError
 from .parse.search_html import parse_search
 from .transports import http_search
 
@@ -32,6 +32,8 @@ def search(
     browser=None,
 ) -> dict:
     """Return the search document: items plus paging, cache and total metadata."""
+    if not (query or "").strip():
+        raise UsageError("query is empty", hint='Pass a search term: ae search "usb-c hub"')
     config = config or load_config()
     use_cache = config.use_cache if use_cache is None else use_cache
     cache = Cache(config)

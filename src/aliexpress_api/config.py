@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import os
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from pathlib import Path
 
 DEFAULTS = {
@@ -84,7 +84,3 @@ def load_config(**overrides) -> Config:
     if "cache_path" in merged and not isinstance(merged["cache_path"], Path):
         merged["cache_path"] = Path(merged["cache_path"])
     return Config(**merged)
-
-
-def with_overrides(config: Config, **overrides) -> Config:
-    return replace(config, **{k: v for k, v in overrides.items() if v is not None})

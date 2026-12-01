@@ -8,13 +8,13 @@ is not logged in is served normally.
 
 from __future__ import annotations
 
+import json
 import os
-import re
 import shutil
 from pathlib import Path
 
 from ..config import Config
-from ..errors import Blocked, NetworkFailure, NotFound, ParseFailure
+from ..errors import Blocked, NetworkFailure, NotFound, ParseFailure, UsageError
 from ..nixshim import preload_libstdcxx
 from ..parse.search_html import is_punish_page
 
@@ -34,13 +34,7 @@ def find_chromium(config: Config) -> str:
     found = shutil.which("chromium") or shutil.which("chromium-browser") or shutil.which("google-chrome")
     if found:
         return found
-    raise UsageErrorMissingChromium()
-
-
-def UsageErrorMissingChromium():
-    from ..errors import UsageError
-
-    return UsageError(
+    raise UsageError(
         "no Chromium binary found",
         hint="Pass --chromium PATH or set AE_CHROMIUM; product detail needs a real browser.",
     )
@@ -48,8 +42,6 @@ def UsageErrorMissingChromium():
 
 def unwrap_jsonp(body: str) -> dict:
     """``mtopjsonp2({...})`` -> parsed object."""
-    import json
-
     text = body.strip()
     start, end = text.find("("), text.rfind(")")
     if start != -1 and end > start:
@@ -119,11 +111,6 @@ class BrowserSession:
         except Exception:
             pass
         self._playwright = None
-
-    def _navigate(self, url: str):
-        return self._context.new_page().goto(
-            url, wait_until="domcontentloaded", timeout=self.config.browser_timeout_s * 1000
-        )
 
     def fetch_search_page(self, url: str) -> str:
         """Load a search URL in the browser and return the rendered HTML."""
