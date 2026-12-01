@@ -91,9 +91,9 @@ Detail modules in use: `PRODUCT_TITLE.text`, `PRICE.skuIdStrPriceInfoMap`
 NixOS. `patchright`'s `greenlet` wheel needs `libstdc++.so.6` from an FHS path
 that NixOS does not have; preloading a store `libstdc++.so.6` with
 `ctypes.CDLL(..., RTLD_GLOBAL)` before importing `patchright` fixes it (verified).
-The system Chromium at `/etc/profiles/per-user/nate/bin/chromium`
-(151.0.7922.108) launches under patchright when passed as `executable_path`
-(verified), so no browser download is needed.
+A system Chromium from the Nix profile (151.0.7922.108) launches under
+patchright when passed as `executable_path` (verified), so no browser download
+is needed; the CLI globs the usual profile paths and falls back to `PATH`.
 
 ## Approaches considered
 

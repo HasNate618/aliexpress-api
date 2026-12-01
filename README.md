@@ -9,14 +9,26 @@ are JSON on stdout with a distinct exit code, and nothing prompts.
 
 ## Install
 
+With uv:
+
 ```bash
-uv tool install --editable ~/Projects/aliexpress-api
+uv tool install --editable .
 ae --version
 ```
 
-Product detail needs a Chromium binary. The CLI looks for `--chromium`, then
-`AE_CHROMIUM`, then common system paths and `PATH`. On NixOS it preloads a store
-`libstdc++.so.6` so patchright/greenlet can import.
+With Nix (flake includes Chromium and puts it on the wrapper's `PATH`):
+
+```bash
+nix run . -- search "usb-c hub" --limit 3 --json
+nix profile install .#          # then: ae search ...
+nix develop                     # dev shell with python, uv, chromium, jq
+```
+
+Product detail needs a Chromium binary. The CLI looks at `--chromium`, then
+`AE_CHROMIUM`, then `PATH`, then the usual NixOS, Linux, macOS and Snap
+locations. Either `patchright` (preferred, stealth fork) or `playwright` drives
+it; whichever is installed is used. On NixOS with a uv/pip install, the CLI
+preloads a store `libstdc++.so.6` so `greenlet` can import.
 
 ## Use
 
@@ -118,6 +130,21 @@ be zero or more, and `--min-price` may not exceed `--max-price`.
   response the page makes for itself.
 - **Politeness:** one request at a time, 400 ms between search pages, at most
   one fallback retry, no captcha solving, no proxies.
+
+## What this is not
+
+Unofficial and unaffiliated with AliExpress or Alibaba. It reads the same
+responses the public storefront reads; it does not use the official Open
+Platform API, any affiliate credentials, or a login.
+
+AliExpress's terms prohibit automated access, so using this is your call and
+your risk. It is built for one person's occasional lookups, not for bulk
+crawling: one request at a time, a small delay between pages, one fallback
+retry, no proxies, no IP rotation, and no captcha solving. When the site pushes
+back, the CLI stops and says `blocked` rather than trying harder.
+
+It also breaks when AliExpress changes its markup, which it does. The fix lives
+in the two parser files named under "When it breaks".
 
 Full design: `docs/superpowers/specs/2026-12-01-aliexpress-agent-api-design.md`.
 Plan: `docs/superpowers/plans/2026-12-01-aliexpress-agent-cli.md`.

@@ -8,6 +8,7 @@ is not logged in is served normally.
 
 from __future__ import annotations
 
+import glob
 import json
 import os
 import shutil
@@ -20,20 +21,37 @@ from ..parse.search_html import is_punish_page
 
 ITEM_URL = "https://www.aliexpress.com/item/{product_id}.html"
 PDP_API_MARKER = "pdp.pc.query"
-_CHROMIUM_CANDIDATES = (
-    "/etc/profiles/per-user/nate/bin/chromium",
+_CHROMIUM_GLOBS = (
+    # NixOS: per-user and system profiles.
+    "/etc/profiles/per-user/*/bin/chromium",
     "/run/current-system/sw/bin/chromium",
+    "/nix/var/nix/profiles/default/bin/chromium",
+)
+_CHROMIUM_NAMES = ("chromium", "chromium-browser", "google-chrome", "google-chrome-stable")
+_FIXED_PATHS = (
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
+    "/usr/bin/google-chrome",
+    "/snap/bin/chromium",
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Chromium.app/Contents/MacOS/Chromium",
 )
 
 
+def chromium_candidates(config: Config) -> list[str]:
+    """Every place worth looking for a browser, in the order worth trying."""
+    candidates = [config.chromium_path, os.environ.get("AE_CHROMIUM")]
+    candidates += [shutil.which(name) for name in _CHROMIUM_NAMES]
+    for pattern in _CHROMIUM_GLOBS:
+        candidates += sorted(glob.glob(pattern))
+    candidates += list(_FIXED_PATHS)
+    return [candidate for candidate in candidates if candidate]
+
+
 def find_chromium(config: Config) -> str:
-    candidates = [config.chromium_path, os.environ.get("AE_CHROMIUM"), *_CHROMIUM_CANDIDATES]
-    for candidate in candidates:
-        if candidate and Path(candidate).exists():
+    for candidate in chromium_candidates(config):
+        if Path(candidate).exists():
             return candidate
-    found = shutil.which("chromium") or shutil.which("chromium-browser") or shutil.which("google-chrome")
-    if found:
-        return found
     raise UsageError(
         "no Chromium binary found",
         hint="Pass --chromium PATH or set AE_CHROMIUM; product detail needs a real browser.",
@@ -50,6 +68,26 @@ def unwrap_jsonp(body: str) -> dict:
         return json.loads(text)
     except ValueError as exc:
         raise ParseFailure(f"product response was not JSON: {exc}") from exc
+
+
+def sync_playwright_api():
+    """Return ``sync_playwright`` from patchright, falling back to playwright.
+
+    Both expose the same API for what this module uses. patchright is the
+    stealth fork and is preferred; playwright is what a distro or nixpkgs is
+    more likely to package.
+    """
+    errors = []
+    for module_name in ("patchright.sync_api", "playwright.sync_api"):
+        try:
+            module = __import__(module_name, fromlist=["sync_playwright"])
+            return module.sync_playwright
+        except ImportError as exc:
+            errors.append(f"{module_name}: {exc}")
+    raise NetworkFailure(
+        "no browser automation library available",
+        hint="Install patchright (preferred) or playwright: uv pip install patchright",
+    )
 
 
 def no_payload_error(page_html: str, product_id: str) -> Exception:
@@ -97,8 +135,7 @@ class BrowserSession:
             return
         try:
             preload_libstdcxx()
-            from patchright.sync_api import sync_playwright
-
+            sync_playwright = sync_playwright_api()
             self._playwright = sync_playwright().start()
             self._browser = self._playwright.chromium.launch(
                 headless=True,
