@@ -1,0 +1,624 @@
+{
+ "api": "mtop.aliexpress.pdp.pc.query",
+ "ret": [
+  "SUCCESS::调用成功"
+ ],
+ "data": {
+  "result": {
+   "PRODUCT_TITLE": {
+    "icon": "https://ae-pic-a1.aliexpress-media.com/kf/S7da057dcd6e8423da216398874e6dcdbb.png",
+    "text": "TOMZN Main Switch Residual Current Circuit Breaker With Surge Protector RCBO MCB With Lightning Protection SPD",
+    "titleMaxLine": "2"
+   },
+   "PRICE": {
+    "discountExt": "{\"p0\":\"btgSelectSingleX\",\"p1\":\"CAINIAO_FULFILLMENT_STD\",\"p3\":12000023029538060}",
+    "priceLocalConfig": "{\"from\":{\"currencySymbol\":\"C$\",\"currencySymbolAndPriceAddBlank\":false,\"currencySymbolPosition\":\"front\",\"decimalPointChar\":\".\",\"showDecimal\":true,\"thousandsChar\":\",\"},\"roundOffZero\":false,\"separatorStr\":\" - \",\"single\":{\"currencySymbol\":\"C$\",\"currencySymbolAndPriceAddBlank\":false,\"currencySymbolPosition\":\"front\",\"decimalPointChar\":\".\",\"showDecimal\":true,\"thousandsChar\":\",\"},\"to\":{\"currencySymbol\":\"C$\",\"currencySymbolAndPriceAddBlank\":false,\"currencySymbolPosition\":\"front\",\"decimalPointChar\":\".\",\"showDecimal\":true,\"thousandsChar\":\",\"},\"useful\":true,\"version\":\"v1\"}",
+    "productId": 1005001398867186,
+    "region": "CA",
+    "reverseDiscountAndPrice": false,
+    "selectedSkuId": 12000023029538060,
+    "skuIdStrPriceInfoMap": {
+     "12000021071694076": {
+      "originalPrice": {
+       "currency": "CAD",
+       "formatedAmount": "C$22.50",
+       "value": 22.5
+      },
+      "priceFontColor": "#FD384F",
+      "salePriceLocal": "C$15.14|15|14",
+      "salePriceString": "C$15.14"
+     },
+     "12000023029538060": {
+      "originalPrice": {
+       "currency": "CAD",
+       "formatedAmount": "C$21.21",
+       "value": 21.21
+      },
+      "priceFontColor": "#FD384F",
+      "salePriceLocal": "C$13.85|13|85",
+      "salePriceString": "C$13.85"
+     },
+     "12000021071694074": {
+      "originalPrice": {
+       "currency": "CAD",
+       "formatedAmount": "C$22.23",
+       "value": 22.23
+      },
+      "priceFontColor": "#FD384F",
+      "salePriceLocal": "C$14.87|14|87",
+      "salePriceString": "C$14.87"
+     },
+     "12000021071694075": {
+      "originalPrice": {
+       "currency": "CAD",
+       "formatedAmount": "C$21.27",
+       "value": 21.27
+      },
+      "priceFontColor": "#FD384F",
+      "salePriceLocal": "C$13.91|13|91",
+      "salePriceString": "C$13.91"
+     },
+     "12000023029538059": {
+      "originalPrice": {
+       "currency": "CAD",
+       "formatedAmount": "C$22.13",
+       "value": 22.13
+      },
+      "priceFontColor": "#FD384F",
+      "salePriceLocal": "C$14.77|14|77",
+      "salePriceString": "C$14.77"
+     },
+     "12000023029538058": {
+      "originalPrice": {
+       "currency": "CAD",
+       "formatedAmount": "C$21.26",
+       "value": 21.26
+      },
+      "priceFontColor": "#FD384F",
+      "salePriceLocal": "C$13.90|13|90",
+      "salePriceString": "C$13.90"
+     },
+     "12000023029538057": {
+      "originalPrice": {
+       "currency": "CAD",
+       "formatedAmount": "C$21.26",
+       "value": 21.26
+      },
+      "priceFontColor": "#FD384F",
+      "salePriceLocal": "C$13.90|13|90",
+      "salePriceString": "C$13.90"
+     }
+    },
+    "skuPriceInfoMap": {
+     "12000021071694074": {
+      "originalPrice": {
+       "currency": "CAD",
+       "formatedAmount": "C$22.23",
+       "value": 22.23
+      },
+      "priceFontColor": "#FD384F",
+      "salePriceLocal": "C$14.87|14|87",
+      "salePriceString": "C$14.87"
+     },
+     "12000021071694075": {
+      "originalPrice": {
+       "currency": "CAD",
+       "formatedAmount": "C$21.27",
+       "value": 21.27
+      },
+      "priceFontColor": "#FD384F",
+      "salePriceLocal": "C$13.91|13|91",
+      "salePriceString": "C$13.91"
+     },
+     "12000021071694076": {
+      "originalPrice": {
+       "currency": "CAD",
+       "formatedAmount": "C$22.50",
+       "value": 22.5
+      },
+      "priceFontColor": "#FD384F",
+      "salePriceLocal": "C$15.14|15|14",
+      "salePriceString": "C$15.14"
+     },
+     "12000023029538060": {
+      "originalPrice": {
+       "currency": "CAD",
+       "formatedAmount": "C$21.21",
+       "value": 21.21
+      },
+      "priceFontColor": "#FD384F",
+      "salePriceLocal": "C$13.85|13|85",
+      "salePriceString": "C$13.85"
+     },
+     "12000023029538059": {
+      "originalPrice": {
+       "currency": "CAD",
+       "formatedAmount": "C$22.13",
+       "value": 22.13
+      },
+      "priceFontColor": "#FD384F",
+      "salePriceLocal": "C$14.77|14|77",
+      "salePriceString": "C$14.77"
+     },
+     "12000023029538058": {
+      "originalPrice": {
+       "currency": "CAD",
+       "formatedAmount": "C$21.26",
+       "value": 21.26
+      },
+      "priceFontColor": "#FD384F",
+      "salePriceLocal": "C$13.90|13|90",
+      "salePriceString": "C$13.90"
+     },
+     "12000023029538057": {
+      "originalPrice": {
+       "currency": "CAD",
+       "formatedAmount": "C$21.26",
+       "value": 21.26
+      },
+      "priceFontColor": "#FD384F",
+      "salePriceLocal": "C$13.90|13|90",
+      "salePriceString": "C$13.90"
+     }
+    },
+    "skuSecondPriceInfoMap": {},
+    "targetSkuPriceInfo": {
+     "originalPrice": {
+      "currency": "CAD",
+      "formatedAmount": "C$21.21",
+      "value": 21.21
+     },
+     "priceFontColor": "#FD384F",
+     "salePriceLocal": "C$13.85|13|85",
+     "salePriceString": "C$13.85"
+    }
+   },
+   "SKU": {
+    "extraInfo": {
+     "skuCountThreshold4ShowSmallImage": 20
+    },
+    "inSkuAboveBlacklist": false,
+    "selectedSkuAttr": "567:201750806",
+    "selectedSkuId": 12000023029538060,
+    "selectedSkuIdStr": "12000023029538060",
+    "selectedSkuSaleable": true,
+    "skuPaths": [
+     {
+      "path": "567:200001994",
+      "salable": true,
+      "skuAttr": "567:200001994",
+      "skuId": 12000021071694074,
+      "skuIdStr": "12000021071694074",
+      "skuStock": 9985
+     },
+     {
+      "path": "567:200002043",
+      "salable": true,
+      "skuAttr": "567:200002043",
+      "skuId": 12000021071694075,
+      "skuIdStr": "12000021071694075",
+      "skuStock": 13
+     },
+     {
+      "path": "567:203122981",
+      "salable": true,
+      "skuAttr": "567:203122981",
+      "skuId": 12000021071694076,
+      "skuIdStr": "12000021071694076",
+      "skuStock": 2
+     },
+     {
+      "path": "567:201750806",
+      "salable": true,
+      "skuAttr": "567:201750806",
+      "skuId": 12000023029538060,
+      "skuIdStr": "12000023029538060",
+      "skuStock": 9989
+     },
+     {
+      "path": "567:200052431",
+      "salable": true,
+      "skuAttr": "567:200052431",
+      "skuId": 12000023029538059,
+      "skuIdStr": "12000023029538059",
+      "skuStock": 9961
+     },
+     {
+      "path": "567:200049667",
+      "salable": true,
+      "skuAttr": "567:200049667",
+      "skuId": 12000023029538058,
+      "skuIdStr": "12000023029538058",
+      "skuStock": 9985
+     },
+     {
+      "path": "567:200168034",
+      "salable": true,
+      "skuAttr": "567:200168034#16A",
+      "skuId": 12000023029538057,
+      "skuIdStr": "12000023029538057",
+      "skuStock": 9982
+     }
+    ],
+    "skuProperties": [
+     {
+      "hasSkuImage": false,
+      "isShowTypeColor": false,
+      "showType": "none",
+      "showTypeColor": false,
+      "sizeInfo": {
+       "hasSizeInfo": false,
+       "icon": "https://ae-pic-a1.aliexpress-media.com/kf/Sbc534a10bc2044448f9aa271540236800/36x36.png",
+       "sizeInfoUrl": "https://www.aliexpress.com/p/secondaryPage/size-chart.html?_pid=1005001398867186&mid=200422816&_locale=en_US&version=2",
+       "title": "Size Chart"
+      },
+      "skuPropertyId": 567,
+      "skuPropertyName": "Rated Current",
+      "skuPropertyValues": [
+       {
+        "propertyValueDefinitionName": "16A",
+        "propertyValueDisplayName": "16A",
+        "propertyValueIdLong": 200168034,
+        "propertyValueName": "16a",
+        "showHot": false,
+        "skuPropertyImagePath": "",
+        "skuPropertyImageSummPath": ""
+       },
+       {
+        "propertyValueDisplayName": "20A",
+        "propertyValueIdLong": 200049667,
+        "propertyValueName": "20A",
+        "showHot": false,
+        "skuPropertyImagePath": "",
+        "skuPropertyImageSummPath": ""
+       },
+       {
+        "propertyValueDisplayName": "25A",
+        "propertyValueIdLong": 200052431,
+        "propertyValueName": "25A",
+        "showHot": false,
+        "skuPropertyImagePath": "",
+        "skuPropertyImageSummPath": ""
+       },
+       {
+        "propertyValueDisplayName": "32A",
+        "propertyValueIdLong": 200001994,
+        "propertyValueName": "32A",
+        "showHot": false,
+        "skuPropertyImagePath": "",
+        "skuPropertyImageSummPath": ""
+       },
+       {
+        "propertyValueDisplayName": "40A",
+        "propertyValueIdLong": 200002043,
+        "propertyValueName": "40A",
+        "showHot": false,
+        "skuPropertyImagePath": "",
+        "skuPropertyImageSummPath": ""
+       },
+       {
+        "propertyValueDisplayName": "50A",
+        "propertyValueIdLong": 201750806,
+        "propertyValueName": "50A",
+        "showHot": false,
+        "skuPropertyImagePath": "",
+        "skuPropertyImageSummPath": ""
+       },
+       {
+        "propertyValueDisplayName": "63A",
+        "propertyValueIdLong": 203122981,
+        "propertyValueName": "63A",
+        "showHot": false,
+        "skuPropertyImagePath": "",
+        "skuPropertyImageSummPath": ""
+       }
+      ]
+     }
+    ],
+    "skuSupportClothes": false,
+    "stealthSelection": false,
+    "supportClothesSku": false
+   },
+   "SHIPPING": {
+    "deliveryLayoutInfo": [
+     {
+      "additionLayout": [
+       {
+        "blockGroup": "others-0",
+        "blockType": "others",
+        "componentId": "138017",
+        "content": "Tracking available",
+        "displayCondition": "tracking=visible",
+        "distance": 1,
+        "medusaKey": "tracking_available@others",
+        "order": 4,
+        "type": "textWithMark",
+        "useInDeliveryOptionPanel": true,
+        "useInDetailFirstScreen": false,
+        "useInSkuSwitch": false
+       }
+      ],
+      "bizData": {
+       "patternId": 2728001,
+       "logisticsComposeThreshold": "C$0.00",
+       "discount": 0,
+       "tracking": "visible",
+       "workDayOneFourBeforeCutTime": "no",
+       "gtpProvider": "ALGORITHM",
+       "delayCompensationTime": "0",
+       "displayTomorrow": "no",
+       "itemScene": "newGlobal",
+       "shipToCode": "CA",
+       "thresholdOverZero": "no",
+       "delayCompensationOriginalCurrency": "CAD",
+       "delayCompensationOriginalAmount": "1",
+       "shipFrom": "China",
+       "deliveryDayMax": 15,
+       "displayEtaMinDate": "Dec. 09",
+       "guaranteedDeliveryTime": 60,
+       "etaVersionDisplayType": "deliveryDateInterval",
+       "meetLogisticsComposeThreshold": "yes",
+       "freightCommitDay": "75",
+       "etaTraceId": "9#15#ALGORITHM#1796881315833#1797399715833#CAINIAO_FULFILLMENT_STD#HZU002-JIT#CN#1796103715833#NON#SEMI_CHOICE_SELF#NON#NON#CA#37#f50b9f6399b636a1908a95f8d64af193_20261129#NON#",
+       "delayCompensationAmountDisplay": "C$1.00",
+       "etaVersionStrategyId": 98,
+       "gtpEtaTraceId": "9#15#ALGORITHM#1796881315833#1797399715833#CAINIAO_FULFILLMENT_STD#HZU002-JIT#CN#1796103715833#NON#SEMI_CHOICE_SELF#NON#NON#CA#37#f50b9f6399b636a1908a95f8d64af193_20261129#NON#",
+       "workDayOneFiveBeforeCutTime": "no",
+       "delayCompensationType": "delivery",
+       "itemId": 1005001398867186,
+       "solutionBusinessType": "btgSelectSingleX",
+       "etaVersionSceneId": 193,
+       "displayAmount": 2.91,
+       "shippingFee": "charge",
+       "displayEtaMaxDate": "Dec. 15",
+       "deliveryDayMin": 9,
+       "delayCompensationMode": "passive",
+       "warehouseType": "own_warehouse",
+       "solutionId": 1778001,
+       "deliveryOptionCode": "CAINIAO_FULFILLMENT_STD",
+       "leadTimeSort": [
+        9999
+       ],
+       "deliveryProviderName": "AliExpress Selection Standard Shipping",
+       "useTimeType": "algorithm",
+       "subWarehouseType": "AE_China_Warehouse",
+       "utParams": "{\"buyerId\":0,\"categoryId\":141914,\"cmd\":false,\"crowdTypes\":\"{\\\"eta_sensitive_tag\\\":\\\"-730838169\\\",\\\"shipping_cost_sensitive\\\":\\\"-1315857875\\\"}\",\"currency\":\"CAD\",\"deliveryDate\":\"2026-12-15\",\"deliveryDateMin\":\"2026-12-09\",\"deliveryDayMax\":15,\"deliveryDayMin\":9,\"fAmount\":2.91,\"fCurrency\":\"CAD\",\"gtpEtaTraceId\":\"9#15#ALGORITHM#1796881315833#1797399715833#CAINIAO_FULFILLMENT_STD#HZU002-JIT#CN#1796103715833#NON#SEMI_CHOICE_SELF#NON#NON#CA#37#f50b9f6399b636a1908a95f8d64af193_20261129#NON#\",\"itemId\":1005001398867186,\"meetLogisticsComposeThreshold\":\"yes\",\"preOrder\":false,\"productId\":1005001398867186,\"provider\":\"operator\",\"serviceName\":\"CAINIAO_FULFILLMENT_STD\",\"shipFrom\":\"CN\",\"shipToCountry\":\"CA\",\"shippingFee\":\"2.91\",\"traceId\":\"21032e4e17961037156998432e1057\",\"trackingAvailable\":true,\"warehouseCode\":\"HZU002-JIT\"}",
+       "warehouseCode": "HZU002-JIT",
+       "existEtaMinTime": "yes",
+       "dayOfWeek": "Tuesday",
+       "provider": "operator",
+       "itemShipFromType": "same",
+       "identityType": "SEMI_CHOICE_SELF",
+       "currency": "USD",
+       "company": "AliExpress Selection Standard",
+       "deliveryDate": "Dec. 15",
+       "formattedAmount": "C$2.91",
+       "passiveDelayCompensationDelayDisplay": "visible",
+       "choiceFreeShipping": "yes",
+       "quantity": 9989,
+       "leadTimeType": "cn_select_wh_btg",
+       "showMoreCount": "1",
+       "existEtaMaxTime": "yes",
+       "solutionBusinessXDays": 0,
+       "guaranteedDeliveryTimeProviderName": "decision_committed_time",
+       "showXDayDeliveryTips": "yes",
+       "shipFromCode": "CN",
+       "displayCurrency": "CAD",
+       "deliveryProviderCode": "CAINIAO_FULFILLMENT_STD",
+       "shipTo": "Canada"
+      },
+      "contentLayout": [
+       [
+        {
+         "blockGroup": "freight-1",
+         "blockType": "freight",
+         "componentId": "137986",
+         "content": "<span style=\"color: #191919;\"><strong>Delivery: Dec 09 - 15</strong></span>",
+         "displayCondition": "default=visible",
+         "distance": 1,
+         "medusaKey": "eta_content_Local_Plus_2",
+         "order": 1,
+         "type": "htmlText",
+         "useInDeliveryOptionPanel": true,
+         "useInDetailFirstScreen": true,
+         "useInSkuSwitch": true
+        }
+       ]
+      ],
+      "deliveryOptionPanelDisplayList": [
+       "138004",
+       "137986",
+       "138017"
+      ],
+      "detailFirstScreenDisplayList": [
+       "138004",
+       "137986"
+      ],
+      "finalPatternId": 2728001,
+      "skuSwitchDisplayList": [
+       "138004",
+       "137986"
+      ],
+      "titleLayout": [
+       [
+        {
+         "blockGroup": "title-1",
+         "blockType": "title",
+         "componentId": "138004",
+         "content": "<span style=\"color: #191919;\"><strong>Free shipping</strong></span>",
+         "displayCondition": "shippingFee=free||thresholdOverZero!=yes",
+         "distance": 1,
+         "medusaKey": "Global_Version_freeshipping@freightCost",
+         "order": 1,
+         "type": "htmlText",
+         "useInDeliveryOptionPanel": true,
+         "useInDetailFirstScreen": true,
+         "useInSkuSwitch": true
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   "SHOP_CARD_PC": {
+    "benefitInfoList": [
+     {
+      "title": "# sold in 180 days ",
+      "value": "100,000+"
+     },
+     {
+      "title": "positive reviews",
+      "value": "98.9%"
+     },
+     {
+      "title": "store rating",
+      "value": "4.9"
+     },
+     {
+      "title": "Communication",
+      "value": "4.9"
+     }
+    ],
+    "flag": "https://ae-pic-a1.aliexpress-media.com/kf/H625437a088584b54aaa0e263fd316eff9/176x60.png",
+    "fontColor": "#000000",
+    "hasStoreFeedback": false,
+    "hideTrader": false,
+    "licenseInfo": {
+     "actionTarget": "https://shoprenderview.aliexpress.com/credential/showcredential.htm?storeNum=300086&_lang=en_US&_currency=CAD",
+     "text": "Business info"
+    },
+    "logo": "https://ae-pic-a1.aliexpress-media.com/kf/S2ff45562ed864204ac492f800dac5db5b.jpg",
+    "sellerInfo": {
+     "adminSeq": 200422816,
+     "aeRuSelfOperation": false,
+     "boutiqueSeller": false,
+     "companyId": 200706079,
+     "countryCompleteName": "China",
+     "esRetailOrConsignment": false,
+     "formatOpenTime": "Jan 18, 2010",
+     "hasStore": false,
+     "localSeller": false,
+     "openTime": "2010-01-18 03:03:36",
+     "openedYear": 16,
+     "payPalAccount": false,
+     "plazaElectronicSeller": false,
+     "province": "Zhejiang",
+     "ruConsignmentAndMarketPlace": false,
+     "ruSelfOperation": false,
+     "showPlazaHeader": false,
+     "spanishPlaza": false,
+     "storeNum": 300086,
+     "storeURL": "//www.aliexpress.com/store/300086",
+     "topRatedSeller": false
+    },
+    "sellerLevel": "34-s",
+    "sellerPositiveNum": 26251,
+    "sellerPositiveRate": "98.9",
+    "sellerScore": 292290,
+    "sellerTotalNum": 304025,
+    "showStoreInfo": true,
+    "storeAllProductPage": "https://campaign.aliexpress.com/wow/gcp/shop-framework/index?wx_navbar_hidden=true&wx_navbar_transparent=true&shopId=300086&sellerId=200422816&extParams=&productIds=&expAppPageFrameVersion=&pagePath=allProduct.htm&invitationCode=&wh_weex=true",
+    "storeHeaderResult": {
+     "allProductsText": "view all products",
+     "shopSignSelected": "storeName",
+     "storeName": "TOMZN Official Store",
+     "tabList": [
+      {
+       "tabName": "New Arrivals",
+       "index": 7
+      }
+     ]
+    },
+    "storeHomePage": "https://m.aliexpress.com/store/storeHome.htm?sellerAdminSeq=200422816",
+    "storeName": "TOMZN Official Store",
+    "storeNameKey": "Sold By",
+    "storeStyle": "DEFAULT"
+   },
+   "PC_RATING": {
+    "aiSell": {},
+    "otherText": "471 sold",
+    "rating": "4.7",
+    "separator": "౹",
+    "totalValidNum": 80
+   },
+   "HEADER_IMAGE_PC": {
+    "imagePathList": [
+     "https://ae-pic-a1.aliexpress-media.com/kf/Sa464db859c50440b86c83d68adc64e2cw.jpg?has_lang=1&ver=1",
+     "https://ae-pic-a1.aliexpress-media.com/kf/H6c812cd1f7eb42779a911a3e9b161a5ef.jpg?has_lang=1&ver=1",
+     "https://ae-pic-a1.aliexpress-media.com/kf/H59146887b37140f582425da95655d6313.jpg?has_lang=1&ver=1",
+     "https://ae-pic-a1.aliexpress-media.com/kf/Hc0590dcbfa2a41b9984659813a7f7e51X.jpg?has_lang=1&ver=1",
+     "https://ae-pic-a1.aliexpress-media.com/kf/H5a4d61c5e6354c5a9f659d10f5351350Z.jpg?has_lang=1&ver=1",
+     "https://ae-pic-a1.aliexpress-media.com/kf/H65046aa7130d45aa80c427f9e66b1f51y.jpg?has_lang=1&ver=1"
+    ]
+   },
+   "PRODUCT_PROP_PC": {
+    "showedProps": [
+     {
+      "attrName": "Does it include wireless functionality?",
+      "attrValue": "No"
+     },
+     {
+      "attrName": "Does it include a Battery?",
+      "attrValue": "No"
+     },
+     {
+      "attrName": "EU LVD Voltage",
+      "attrValue": "High voltage: Above 50Vac or 75Vdc"
+     },
+     {
+      "attrName": "High-concerned chemical",
+      "attrValue": "None"
+     },
+     {
+      "attrName": "Type",
+      "attrValue": "Residual Current"
+     },
+     {
+      "attrName": "Type",
+      "attrValue": "Circuit breaker"
+     },
+     {
+      "attrName": "Model Number",
+      "attrValue": "TOB1L-63HD"
+     },
+     {
+      "attrName": "is_customized",
+      "attrValue": "Yes"
+     },
+     {
+      "attrName": "Brand Name",
+      "attrValue": "TOMZN"
+     },
+     {
+      "attrName": "Is Smart Device",
+      "attrValue": "no"
+     },
+     {
+      "attrName": "Rated Voltage",
+      "attrValue": "220V"
+     },
+     {
+      "attrName": "Origin",
+      "attrValue": "Mainland China"
+     },
+     {
+      "attrName": "Certification",
+      "attrValue": "NONE"
+     }
+    ]
+   },
+   "QUANTITY_PC": {
+    "totalAvailableInventory": 49917
+   },
+   "GLOBAL_DATA": {
+    "globalData": {
+     "productId": "1005001398867186",
+     "sellerId": 200422816,
+     "categoryPath": "13/5/141914",
+     "image": "https://ae-pic-a1.aliexpress-media.com/kf/Sa464db859c50440b86c83d68adc64e2cw.jpg?has_lang=1&ver=1",
+     "localStr": "en_US"
+    }
+   }
+  }
+ }
+}
