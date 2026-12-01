@@ -52,6 +52,19 @@ def unwrap_jsonp(body: str) -> dict:
         raise ParseFailure(f"product response was not JSON: {exc}") from exc
 
 
+def no_payload_error(page_html: str, product_id: str) -> Exception:
+    """Decide why a product page yielded no payload: a block, or a missing product."""
+    if is_punish_page(page_html):
+        return Blocked(
+            f"AliExpress served an anti-bot page instead of product {product_id}",
+            hint="Wait before retrying; the CLI does not solve captchas.",
+        )
+    return NotFound(
+        f"AliExpress returned no product data for id {product_id}",
+        hint="Check the id; the product may be removed or region-restricted.",
+    )
+
+
 class BrowserSession:
     """One headless browser reused for a whole run."""
 
@@ -156,14 +169,12 @@ class BrowserSession:
             while not payloads and waited < deadline:
                 page.wait_for_timeout(250)
                 waited += 0.25
+            page_html = page.content()
         except Exception as exc:
             raise NetworkFailure(f"browser could not load the product page: {exc}") from exc
         finally:
             page.close()
 
         if not payloads:
-            raise NotFound(
-                f"AliExpress returned no product data for id {product_id}",
-                hint="Check the id; the product may be removed or region-restricted.",
-            )
+            raise no_payload_error(page_html, product_id)
         return unwrap_jsonp(payloads[-1])
