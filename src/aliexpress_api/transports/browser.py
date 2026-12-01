@@ -61,7 +61,11 @@ def no_payload_error(page_html: str, product_id: str) -> Exception:
         )
     return NotFound(
         f"AliExpress returned no product data for id {product_id}",
-        hint="Check the id; the product may be removed or region-restricted.",
+        hint=(
+            "The id may be wrong, or the product removed, region-restricted or "
+            "behind a wall this page did not label as a block. Retry later if the "
+            "id is known good."
+        ),
     )
 
 
